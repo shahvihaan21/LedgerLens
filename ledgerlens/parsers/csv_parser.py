@@ -42,6 +42,8 @@ class CSVParser:
    credit=parse_money(row.get(mapping["credit"])) if mapping["credit"] else None
    amount=parse_money(row.get(mapping["amount"])) if mapping["amount"] else None
    direction_text=str(row.get(mapping["direction"]) or "").lower() if mapping["direction"] else ""
+   if debit is not None and credit is not None:
+    result.issues.append(ParseIssue("Both debit and credit columns contain values; row not imported.","error",f"row {row_no}")); continue
    if debit is not None: amount,direction=debit,"debit"
    elif credit is not None: amount,direction=credit,"credit"
    elif amount is not None:

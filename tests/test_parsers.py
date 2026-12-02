@@ -81,3 +81,17 @@ def test_unknown_manual_format_is_rejected():
  try:detect_format("statement.pdf","unknown")
  except UnsupportedStatementError:assert True
  else:assert False
+
+def test_csv_rejects_rows_with_both_debit_and_credit(tmp_path):
+ path=tmp_path/"conflict.csv"
+ path.write_text("""Date,Description,Debit,Credit
+2026-01-01,Conflicting row,100,50
+""",encoding="utf-8")
+ result=CSVParser().parse(path)
+ assert not result.transactions
+ assert "Both debit and credit" in result.issues[0].message
+
+def test_pdf_rejects_rows_with_both_debit_and_credit():
+ rows,issues=PaytmParser()._parse_table([["Date","Details","Debit","Credit"],["2025-07-14","Conflicting row","100","50"]],2025,1)
+ assert not rows
+ assert "Both debit and credit" in issues[0].message

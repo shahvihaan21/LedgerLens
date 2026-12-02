@@ -86,6 +86,8 @@ class PDFStatementParser:
             debit=parse_money(cell(dri)) if dri is not None else None
             credit=parse_money(cell(cri)) if cri is not None else None
             amount=parse_money(cell(ai)) if ai is not None else None
+            if debit is not None and credit is not None:
+                issues.append(ParseIssue("Both debit and credit columns contain values; direction is ambiguous.","error",f"page {page_no}, row {row_no}"));continue
             if debit is not None:amount,direction=debit,"debit"
             elif credit is not None:amount,direction=credit,"credit"
             elif amount is not None:
@@ -109,7 +111,7 @@ class PDFStatementParser:
     def _direction(self,text):
         lowered=text.lower()
         if any(k in lowered for k in ("received","credited","refund","cashback","reversal","deposit")):return "credit"
-        if any(k in lowered for k in ("paid","debited","debit","money sent","sent to","withdrawal","purchase")):return "debit"
+        if any(k in lowered for k in ("paid","payment to","pay to","debited","debit","money sent","sent to","withdrawal","purchase")):return "debit"
         return None
 
     def _parse_text_blocks(self,text,year,page_no):
