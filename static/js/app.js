@@ -1,0 +1,15 @@
+const form=document.querySelector("#upload-form");
+const input=document.querySelector("#file-input");
+const label=document.querySelector("#file-label");
+const dropzone=document.querySelector("#dropzone");
+const button=document.querySelector("#submit");
+const status=document.querySelector("#status");
+const results=document.querySelector("#results");
+const money=value=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(value||0));
+input.addEventListener("change",()=>{label.textContent=input.files[0]?.name||"Drop your statement here"});
+["dragenter","dragover"].forEach(type=>dropzone.addEventListener(type,event=>{event.preventDefault();dropzone.classList.add("drag")}));
+["dragleave","drop"].forEach(type=>dropzone.addEventListener(type,event=>{event.preventDefault();dropzone.classList.remove("drag")}));
+dropzone.addEventListener("drop",event=>{if(event.dataTransfer.files.length){input.files=event.dataTransfer.files;label.textContent=input.files[0].name}});
+form.addEventListener("submit",async event=>{event.preventDefault();if(!input.files.length)return;button.disabled=true;status.textContent="Reading and validating the statement…";results.hidden=true;try{const response=await fetch("/api/import",{method:"POST",body:new FormData(form)});const payload=await response.json();if(!response.ok)throw new Error(payload.error||"Import failed");render(payload);status.textContent="Extraction finished. Review warnings and uncertain records before relying on the totals."}catch(error){status.textContent=error.message}finally{button.disabled=false}});
+function render(data){const v=data.validation;document.querySelector("#source-badge").textContent=data.format+(data.pages?" · "+data.pages+" pages":"");const cards=[["Extracted",v.total_extracted],["Valid",v.valid_records],["Invalid",v.invalid_records],["Duplicates",v.duplicate_records],["Debit total",money(v.debit_total)],["Credit total",money(v.credit_total)],["Debit count",v.debit_count],["Credit count",v.credit_count]];document.querySelector("#metrics").innerHTML=cards.map(([name,value])=>'<div class="metric"><span>'+escapeHtml(name)+'</span><strong>'+escapeHtml(String(value))+'</strong></div>').join("");const warnings=[...v.warnings,...v.unresolved_errors.map(item=>(item.location||"Record")+": "+item.message)];document.querySelector("#warnings").innerHTML=warnings.length?warnings.map(item=>'<div class="warning">'+escapeHtml(item)+'</div>').join(""):'<p class="muted">No extraction warnings were reported.</p>';document.querySelector("#transactions").innerHTML=data.transactions.map(tx=>'<tr><td>'+escapeHtml(tx.transaction_date)+'</td><td>'+escapeHtml(tx.description)+'</td><td class="'+tx.direction+'">'+escapeHtml(tx.direction)+'</td><td>'+escapeHtml(tx.classification)+'</td><td class="amount">'+money(tx.amount)+'</td></tr>').join("")||'<tr><td colspan="5">No valid transactions were extracted.</td></tr>';results.hidden=false}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}

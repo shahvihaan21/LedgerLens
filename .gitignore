@@ -1,37 +1,15 @@
-# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-
-# Environments
-.venv/
-env/
-venv/
-ENV/
-jarvis/
-
-# Node / Web Preview build
-node_modules/
-dist/
-
-# Logs & Data
-logs/*.log
-*.log
-data/
-
-# Environment Variables & Sensitive Files
-.env
-
-# Test and IDE caches
 .pytest_cache/
-
-# IDE & OS
-.vscode/
-.idea/
-*.swp
-*.swo
-Thumbs.db
-Desktop.ini
+.venv/
+venv/
+env/
+.env
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+*.pdf
+*.csv
 .DS_Store
+Thumbs.db
