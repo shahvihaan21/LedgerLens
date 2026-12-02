@@ -35,13 +35,17 @@ def test_csv_import_common_schema(csv_file):
 
 def test_csv_reports_malformed_rows(tmp_path):
  path=tmp_path/"bad.csv"
- path.write_text("Date,Description,Amount,Type\n2026-01-01,,bad,Debit\n",encoding="utf-8")
+ path.write_text("""Date,Description,Amount,Type
+2026-01-01,,bad,Debit
+""",encoding="utf-8")
  result=CSVParser().parse(path)
  assert not result.transactions and result.issues
 
 def test_csv_manual_column_mapping(tmp_path):
  path=tmp_path/"custom.csv"
- path.write_text("posted,details,value,side\n2026-01-01,Merchant payment,55,Debit\n",encoding="utf-8")
+ path.write_text("""posted,details,value,side
+2026-01-01,Merchant payment,55,Debit
+""",encoding="utf-8")
  result=CSVParser().parse(path,{"date":"posted","description":"details","amount":"value","direction":"side"})
  assert len(result.transactions)==1 and result.transactions[0].amount==Decimal("55")
 
@@ -61,7 +65,11 @@ def test_pdf_parser_reports_bad_rows():
  assert not rows and len(issues)==1
 
 def test_paytm_printed_summary_detection():
- summary=PaytmParser()._extract_summary("Total money paid ₹5,413\nTotal money received ₹5,410\nPayments 57\nReceipts 13")
+ summary=PaytmParser()._extract_summary("""Total money paid ₹5,413
+Total money received ₹5,410
+Payments 57
+Receipts 13
+""")
  assert summary["printed_debit_total"]=="5413"
  assert summary["printed_credit_total"]=="5410"
  assert summary["printed_debit_count"]==57

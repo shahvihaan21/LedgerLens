@@ -95,6 +95,8 @@ class PDFStatementParser:
                 else:direction=self._direction(description)
             else:
                 issues.append(ParseIssue("Row has no valid amount.","error",f"page {page_no}, row {row_no}"));continue
+            if direction is None:
+                issues.append(ParseIssue("Debit/credit direction is ambiguous.","error",f"page {page_no}, row {row_no}"));continue
             if not tx_date:
                 issues.append(ParseIssue("Date is missing or has no reliable year.","error",f"page {page_no}, row {row_no}"));continue
             if not description:
@@ -106,8 +108,9 @@ class PDFStatementParser:
 
     def _direction(self,text):
         lowered=text.lower()
-        if any(k in lowered for k in ("received","credited","refund","cashback","reversal")):return "credit"
-        return "debit"
+        if any(k in lowered for k in ("received","credited","refund","cashback","reversal","deposit")):return "credit"
+        if any(k in lowered for k in ("paid","debited","debit","money sent","sent to","withdrawal","purchase")):return "debit"
+        return None
 
     def _parse_text_blocks(self,text,year,page_no):
         transactions,issues=[],[]
@@ -123,10 +126,11 @@ class PDFStatementParser:
             description=clean_description(" ".join(block[1:]))
             description=re.sub(r"(?:₹|INR|Rs\.?\s*)[+-]?\s*[\d,]+(?:\.\d{1,2})?","",description,flags=re.I).strip()
             time_match=TIME_RE.search(block_text)
-            if not tx_date or amount is None or not description:
-                issues.append(ParseIssue("Could not confidently parse transaction card; review the source page.","error",f"page {page_no}, card {idx+1}"));continue
+            direction=self._direction(block_text)
+            if not tx_date or amount is None or not description or direction is None:
+                issues.append(ParseIssue("Could not confidently parse date, amount, direction or description; review the source page.","error",f"page {page_no}, card {idx+1}"));continue
             try:
-                transactions.append(make_transaction(tx_date=tx_date,description=description,amount=amount,direction=self._direction(block_text),source=self.source,location=f"page {page_no}, card {idx+1}",tx_time=parse_transaction_time(time_match.group(1)) if time_match else None,payment_method="UPI" if "upi" in block_text.lower() else None))
+                transactions.append(make_transaction(tx_date=tx_date,description=description,amount=amount,direction=direction,source=self.source,location=f"page {page_no}, card {idx+1}",tx_time=parse_transaction_time(time_match.group(1)) if time_match else None,payment_method="UPI" if "upi" in block_text.lower() else None))
             except ValueError as exc:issues.append(ParseIssue(str(exc),"error",f"page {page_no}, card {idx+1}"))
         if not starts and any(k in text.lower() for k in ("transaction","payment","debit","credit")):
             issues.append(ParseIssue("Transaction-like text found but no transaction dates were recognised.","warning",f"page {page_no}"))

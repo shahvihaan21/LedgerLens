@@ -1,4 +1,5 @@
 import hashlib, re
+from datetime import date
 from decimal import Decimal
 from ledgerlens.models import Transaction
 
@@ -27,12 +28,19 @@ def validate_and_report(transactions:list[Transaction],issues:list,prior_fingerp
     expected=Decimal(str(statement_summary[key])) if "total" in key else int(statement_summary[key])
     checks.append({"field":key,"printed":str(expected),"extracted":str(actual),"matches":expected==actual})
   reconciliation={"status":"matches" if all(c["matches"] for c in checks) else "differs_needs_review","checks":checks,"note":"A difference is not proof of parser failure: provider statement summaries may exclude certain transaction types. Review the source statement; no records are altered to force a match."}
+ date_values=[tx.transaction_date for tx in transactions]
+ range_warnings=[]
+ if date_values:
+  if max(date_values)>date.today():
+   range_warnings.append("One or more transaction dates are in the future; verify the statement date and year.")
+  if (max(date_values)-min(date_values)).days>366:
+   range_warnings.append("Transactions span more than 12 months; verify that the imported statement range is expected.")
  return {
   "total_extracted":len(transactions)+errors,"valid_records":len(transactions),"invalid_records":errors,
   "duplicate_records":len(duplicates),"duplicates":duplicates,
   "debit_count":len(debit),"debit_total":str(debit_total),
   "credit_count":len(credit),"credit_total":str(credit_total),
-  "warnings":[i.message for i in issues if i.severity in ("warning","info")],
+  "warnings":[i.message for i in issues if i.severity in ("warning","info")]+range_warnings,
   "unresolved_errors":[{"message":i.message,"location":i.location} for i in issues if i.severity=="error"],
   "statement_reconciliation":reconciliation
 }
