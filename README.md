@@ -22,7 +22,8 @@ LedgerLens imports supported Paytm and PhonePe PDF statements and transaction CS
 - Date and amount normalisation
 - Row-level extraction issues rather than silently hiding malformed records
 - Duplicate checks within an import and against imports in the current server process
-- Minimal import preview and validation report
+- Minimal import review dashboard using a restrained dark UI; no fabricated metrics or AI features
+- Transaction search and category display in the extracted-record table
 - Temporary upload files deleted after parsing
 
 ## Limitations — review before relying on totals
@@ -34,6 +35,12 @@ LedgerLens imports supported Paytm and PhonePe PDF statements and transaction CS
 - Cross-import duplicate fingerprints are held only in memory and reset when the server restarts. Persistent history belongs to a later SQLite milestone.
 - The November 2026 Paytm reference statement was not present in the public source repository. No reconciliation result is claimed.
 - Provider-specific PDF variations still require anonymised and real-statement verification.
+
+## Synthetic regression statement
+
+`tests/fixtures/paytm_nov_2026_synthetic.csv` contains 70 anonymised, synthetic rows shaped from the owner's November 2026 Paytm statement. Merchant/contact names and reference identifiers are replaced with placeholders. It preserves the statement's printed debit/credit counts and totals so the CSV importer can be regression-tested without committing the original PDF or personal identifiers.
+
+Expected fixture results: 57 debits totalling ₹5,413.00 and 13 credits totalling ₹5,410.00. The fixture validates the CSV path only; it does not prove the Paytm PDF parser is accurate.
 
 ## Windows setup
 
