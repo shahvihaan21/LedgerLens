@@ -1,0 +1,71 @@
+﻿Date & Time,Description,Amount,Type,Category
+2026-11-30 23:16,Paid to Merchant 01,-20.00,debit,Bill Payments
+2026-11-30 08:44,Paid to Merchant 02,-20.00,debit,Groceries
+2026-11-29 18:42,Paid to Merchant 03,-20.00,debit,Food
+2026-11-29 18:34,Paid to Merchant 04,-115.00,debit,Groceries
+2026-11-29 18:24,Paid to Merchant 05,-60.00,debit,Food
+2026-11-29 17:02,Paid to Merchant 06,-20.00,debit,Bill Payments
+2026-11-29 10:55,Paid to Merchant 07,-65.00,debit,Bill Payments
+2026-11-29 08:28,Received from Contact 08,560.00,credit,Money Received
+2026-11-28 20:48,Paid to Merchant 09,-30.00,debit,Food
+2026-11-28 16:54,Received from Contact 10,30.00,credit,Money Received
+2026-11-28 14:13,Paid to Merchant 11,-20.00,debit,Bill Payments
+2026-11-27 22:34,Paid to Merchant 12,-20.00,debit,Bill Payments
+2026-11-27 19:42,Paid to Merchant 13,-30.00,debit,Food
+2026-11-27 18:22,Paid to Merchant 14,-20.00,debit,Bill Payments
+2026-11-25 23:12,Paid to Merchant 15,-20.00,debit,Bill Payments
+2026-11-25 21:58,Paid to Merchant 16,-85.00,debit,Food
+2026-11-25 19:01,Paid to Merchant 17,-20.00,debit,Food
+2026-11-25 17:13,Paid to Merchant 18,-20.00,debit,Bill Payments
+2026-11-24 20:00,Paid to Merchant 19,-17.00,debit,Food
+2026-11-24 19:02,Paid to Merchant 20,-20.00,debit,Food
+2026-11-24 16:50,Paid to Merchant 21,-20.00,debit,Bill Payments
+2026-11-23 15:49,Paid to Merchant 22,-30.00,debit,Food
+2026-11-23 09:55,Paid to Merchant 23,-20.00,debit,Bill Payments
+2026-11-22 20:44,Paid to Merchant 24,-20.00,debit,Food
+2026-11-22 19:12,Paid to Merchant 25,-50.00,debit,Food
+2026-11-22 17:52,Paid to Merchant 26,-80.00,debit,Food
+2026-11-22 10:03,Money sent to Contact 27,-70.00,debit,Money Transfer
+2026-11-22 09:43,Received from Contact 28,500.00,credit,Money Received
+2026-11-22 01:22,Paid to Merchant 29,-20.00,debit,Bill Payments
+2026-11-21 18:02,Paid to Merchant 30,-20.00,debit,Bill Payments
+2026-11-20 18:35,Paid to Merchant 31,-70.00,debit,Food
+2026-11-20 10:36,Received from Contact 32,10.00,credit,Money Received
+2026-11-20 10:35,Paid to Merchant 33,-30.00,debit,Bill Payments
+2026-11-20 10:28,Paid to Merchant 34,-40.00,debit,Food
+2026-11-20 10:25,Paid to Merchant 35,-40.00,debit,Food
+2026-11-20 10:18,Received from Contact 36,30.00,credit,Money Received
+2026-11-19 18:39,Paid to Merchant 37,-160.00,debit,Food
+2026-11-19 11:44,Paid to Merchant 38,-30.00,debit,Groceries
+2026-11-19 11:08,Paid to Merchant 39,-40.00,debit,LAUNDRY
+2026-11-18 21:21,Paid to Merchant 40,-20.00,debit,Bill Payments
+2026-11-18 18:50,Paid to Merchant 41,-20.00,debit,Food
+2026-11-18 18:40,Paid to Merchant 42,-40.00,debit,Food
+2026-11-17 21:02,Paid to Merchant 43,-40.00,debit,Bill Payments
+2026-11-17 18:58,Money sent to Contact 44,-20.00,debit,Money Transfer
+2026-11-17 18:49,Paid to Merchant 45,-70.00,debit,Groceries
+2026-11-17 12:39,Money sent to Contact 46,-40.00,debit,Money Transfer
+2026-11-17 12:39,Received from Contact 47,20.00,credit,Money Received
+2026-11-17 12:38,Received from Contact 48,20.00,credit,Money Received
+2026-11-17 10:51,Money sent to Contact 49,-500.00,debit,Money Transfer
+2026-11-17 09:12,Paid to Merchant 50,-70.00,debit,Groceries
+2026-11-17 08:17,Money sent to Contact 51,-30.00,debit,Money Transfer
+2026-11-16 20:43,Paid to Merchant 52,-23.00,debit,Bill Payments
+2026-11-16 20:30,Paid to Merchant 53,-200.00,debit,Shopping
+2026-11-16 10:37,Received from Contact 54,1000.00,credit,Money Received
+2026-11-15 09:23,Received from Contact 55,130.00,credit,Money Received
+2026-11-15 09:23,Paid to Merchant 56,-129.00,debit,Shopping
+2026-11-10 19:22,Received from Contact 57,500.00,credit,Money Received
+2026-11-09 13:22,Paid to Merchant 58,-999.00,debit,Shopping
+2026-11-09 13:19,Received from Contact 59,1000.00,credit,Money Received
+2026-11-06 14:13,Recharge of Mobile Service 60,-107.00,debit,Bill Payments
+2026-11-06 14:12,Received from Contact 61,110.00,credit,Money Received
+2026-11-04 10:28,Money sent to Contact 62,-1500.00,debit,Money Transfer
+2026-11-03 10:42,Paid to Merchant 63,-10.00,debit,✈️ Travel
+2026-11-02 21:51,Paid to Merchant 64,-26.00,debit,Bill Payments
+2026-11-02 13:54,Paid to Merchant 65,-20.00,debit,Bill Payments
+2026-11-02 13:45,Paid to Merchant 66,-80.00,debit,Food
+2026-11-02 13:18,Received from Contact 67,1500.00,credit,Money Received
+2026-11-01 20:27,Paid to Merchant 68,-27.00,debit,Groceries
+2026-11-01 14:46,Paid to Merchant 69,-60.00,debit,Education,SYNTH000069,Synthetic test record,Sample Bank Account
+2026-11-01 01:56,Paid to Merchant 70,-20.00,debit,Bill Payments

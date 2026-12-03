@@ -79,14 +79,14 @@ def extract_merchant(description: str) -> str | None:
 def classify(description: str, direction: str) -> str:
     text = description.lower()
     if any(k in text for k in ("refund", "reversal", "cashback reversal")): return "refund"
-    if any(k in text for k in ("self transfer", "own account", "account transfer", "wallet load", "add money")): return "transfer"
+    if any(k in text for k in ("self transfer", "own account", "account transfer", "wallet load", "add money", "money sent to")): return "transfer"
     if any(k in text for k in ("mutual fund", "sip", "zerodha", "groww", "investment", "fixed deposit")): return "investment"
     if direction == "debit": return "expense"
     if any(k in text for k in ("salary", "interest credited", "dividend", "freelance payment")): return "income"
     return "unknown"
 
-def make_transaction(*, tx_date: date | None, description: str, amount: Decimal | None, direction: str, source: str, location: str, tx_time: time | None = None, reference_id: str | None = None, payment_method: str | None = None, notes: str | None = None) -> Transaction:
+def make_transaction(*, tx_date: date | None, description: str, amount: Decimal | None, direction: str, source: str, location: str, tx_time: time | None = None, reference_id: str | None = None, payment_method: str | None = None, notes: str | None = None, category: str = "Uncategorised", account: str | None = None) -> Transaction:
     if tx_date is None: raise ValueError("Transaction date is missing or has no reliable year")
     if amount is None: raise ValueError("Transaction amount is missing or invalid")
     clean = clean_description(description)
-    return Transaction(transaction_date=tx_date, transaction_time=tx_time, description=clean, merchant=extract_merchant(clean), amount=abs(amount), direction=direction, classification=classify(clean, direction), source=source, source_location=location, reference_id=reference_id, payment_method=payment_method, notes=notes)
+    return Transaction(transaction_date=tx_date, transaction_time=tx_time, description=clean, merchant=extract_merchant(clean), amount=abs(amount), direction=direction, classification=classify(clean, direction), source=source, source_location=location, reference_id=reference_id, payment_method=payment_method, notes=notes, category=category, account=account)
