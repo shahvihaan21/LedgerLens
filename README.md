@@ -38,7 +38,7 @@ LedgerLens imports supported Paytm and PhonePe PDF statements and transaction CS
 
 ## Synthetic regression statement
 
-`tests/fixtures/paytm_nov_2026_synthetic.csv` contains 70 anonymised, synthetic rows shaped from the owner's November 2026 Paytm statement. Merchant/contact names and reference identifiers are replaced with placeholders. It preserves the statement's printed debit/credit counts and totals so the CSV importer can be regression-tested without committing the original PDF or personal identifiers.
+`tests/fixtures/paytm_nov_2026_synthetic.csv` contains 70 anonymised, synthetic rows shaped from the owner's November 2026 Paytm statement. Merchant/contact names are replaced with placeholders; original UPI IDs and reference numbers are omitted. It preserves the statement's printed debit/credit counts and totals so the CSV importer can be regression-tested without committing the original PDF or personal identifiers.
 
 Expected fixture results: 57 debits totalling ₹5,413.00 and 13 credits totalling ₹5,410.00. The fixture validates the CSV path only; it does not prove the Paytm PDF parser is accurate.
 
